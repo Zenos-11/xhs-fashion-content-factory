@@ -1,0 +1,179 @@
+name: xhs-fashion-content-factory
+description: 小红书时尚内容批量生产工厂 - 基于爆款规律的数据驱动内容生成工具
+version: 1.0.0
+author: Claude Code
+
+capabilities:
+  - topic-radar
+  - title-factory
+  - content-generator
+  - tag-optimizer
+  - publish-assistant
+  - batch-producer
+  - learn-style
+  - ab-test
+
+config:
+  default_model: claude-sonnet-4-5-20251101
+  max_tokens: 8000
+  temperature: 0.7
+
+styles:
+  - name: 雍哥聊时尚
+    characteristics: [深度解读, 人物故事, 价值观输出]
+    tone: 知性
+    typical_titles:
+      - "{明星}：{反常识行为}，{深度解读}"
+      - "{数字}岁的{明星}，{惊人状态}怎么做到的？"
+      - "{人物}，{情感共鸣点}"
+
+  - name: 麦时尚的小火柴
+    characteristics: [明星穿搭, 品牌解析, 趋势解读]
+    tone: 专业
+    typical_titles:
+      - "{明星}：{专业解读}"
+      - "{品牌}的{产品}，{明星}都在背"
+      - "{数字}套{明星}同款，{穿搭场景}"
+
+  - name: 采时尚的小姑娘
+    characteristics: [明星故事, 深度采访, 励志向]
+    tone: 温暖
+    typical_titles:
+      - "{明星}：{励志金句}"
+      - "{人物}的{逆袭故事}"
+      - "从{低谷}到{巅峰}，{人物}做对了什么？"
+
+formulas:
+  title:
+    - type: 悬念型
+      template: "{明星}这次{事件}，为何让{群体}集体{反应}？"
+      example: "肖战这次米兰造型，为何让时尚圈集体沉默？"
+
+    - type: 利益型
+      template: "{数字}个{技巧}，让你{收益}"
+      example: "3个韩系穿搭公式，让你气质翻倍"
+
+    - type: 反差型
+      template: "{数字}岁的{人物}，{反常识状态}怎么做到的？"
+      example: "49岁贝嫂，看着比儿媳还年轻怎么做到的？"
+
+    - type: 情绪型
+      template: "{情感词}！{人物}的{经历}"
+      example: "终于明白为什么全智贤能成为韩国第一女神"
+
+  content_structure:
+    celebrity:
+      - 开篇钩子: 20%
+      - 背景铺垫: 20%
+      - 核心解读: 40%
+      - 升华收尾: 20%
+
+    fashion_tutorial:
+      - 痛点引入: 15%
+      - 解决方案: 70%
+      - 行动号召: 15%
+
+    story:
+      - 困境呈现: 25%
+      - 转折过程: 35%
+      - 成功结果: 25%
+      - 经验总结: 15%
+
+quality_criteria:
+  - dimension: 标题吸引力
+    weight: 25%
+    criteria:
+      - 是否包含数字
+      - 是否有悬念/冲突
+      - 是否明确利益点
+
+  - dimension: 内容完整性
+    weight: 20%
+    criteria:
+      - 结构是否完整
+      - 逻辑是否清晰
+      - 是否有信息增量
+
+  - dimension: 用户价值
+    weight: 20%
+    criteria:
+      - 是否提供实用信息
+      - 是否能引发情感共鸣
+      - 是否值得收藏转发
+
+  - dimension: 平台适配
+    weight: 15%
+    criteria:
+      - 是否符合小红书调性
+      - 是否规避敏感内容
+      - 是否适合移动端阅读
+
+  - dimension: 差异化
+    weight: 20%
+    criteria:
+      - 是否有独特角度
+      - 是否能脱颖而出
+      - 是否避免同质化
+
+workflows:
+  daily:
+    - task: 热点监测
+      time: "09:00"
+      tool: topic-radar
+      output: 3-5个选题
+
+    - task: 标题生成
+      time: "09:30"
+      tool: title-factory
+      output: 每个选题5个备选标题
+
+    - task: 内容撰写
+      time: "10:00"
+      tool: content-generator
+      output: 完整正文
+
+    - task: 标签优化
+      time: "11:00"
+      tool: tag-optimizer
+      output: 推荐标签组合
+
+    - task: 发布准备
+      time: "20:00"
+      tool: publish-assistant
+      output: 完整发布方案
+
+  weekly:
+    - task: 数据复盘
+      time: "周日 14:00"
+      activities:
+        - 分析本周内容数据
+        - 总结爆款规律
+        - 优化内容策略
+        - 更新风格模型
+
+    - task: 竞品监测
+      time: "周日 16:00"
+      activities:
+        - 监控竞品账号动态
+        - 分析竞品格式爆款
+        - 识别内容空白点
+        - 调整选题方向
+
+safety_notes:
+  - 所有AI生成内容需人工审核后发布
+  - 涉及商业合作需按平台规定标注"广告"或"合作"
+  - 避免生成涉及政治、色情、暴力的内容
+  - 尊重知识产权，不直接复制他人内容
+  - 遵守小红书社区规范和相关法律法规
+
+limitations:
+  - 无法自动登录小红书账号（需人工扫码/验证码）
+  - 无法自动生成或上传图片/视频素材
+  - 无法突破小红书发布频率限制
+  - 无法保证每条内容都成为爆款
+  - 需要人工审核和最终发布操作
+
+disclaimer: |
+  本工具仅用于提升内容创作效率，生成的内容需经过人工审核。
+  使用者需对发布内容的真实性、合法性负责，
+  遵守小红书平台规则和相关法律法规。
